@@ -56,3 +56,9 @@ Contributions are welcome! If you find a bug or have suggestions for improvement
 
 ## License
 This project is licensed under the MIT License.
+
+## Local database credentials
+
+Copy `.env.example` to `.env`. Set `MYSQL_ROOT_PASSWORD`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD` with local values. Use a dedicated application account and distinct root and application passwords. Start with `docker compose config --quiet` and `docker compose up -d`. Existing MySQL volumes retain their configured users and passwords. Create or rotate the matching account before switching an existing installation.
+
+When running Spring outside Compose, also provide `SPRING_DATASOURCE_URL` for your local database.
