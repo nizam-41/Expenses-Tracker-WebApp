@@ -13,7 +13,9 @@ services:
     networks:
       - appbridge
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      test:
+        - CMD-SHELL
+        - 'MYSQL_PWD="$MYSQL_PASSWORD" mysql --protocol=TCP -h 127.0.0.1 -u "$MYSQL_USER" "$MYSQL_DATABASE" -Nse "SELECT 1" >/dev/null'
       interval: 10s
       timeout: 5s
       retries: 5
@@ -32,7 +34,8 @@ services:
     networks:
       - appbridge
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     restart: always
 
 networks:
